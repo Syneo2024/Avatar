@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Avatar IA Interactivo</title>
+  <style>
+    html,body { height:100%; margin:0; background:#0d1117; font-family: system-ui; color:#fff }
+    #app { position:fixed; inset:0; }
+    .ui {
+      position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+      display: grid; grid-auto-flow: column; gap: 8px;
+      padding:10px 12px; border-radius:10px;
+      background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+    .ui button {
+      padding: 8px 12px; border:0; border-radius:8px; cursor:pointer; font-weight:600;
+      background:#2563eb; color:#fff;
+    }
+    .ui button.secondary { background:#374151 }
+    #log {
+      position: fixed; top: 12px; left: 12px; right: 12px; max-width: 520px;
+      background: rgba(0,0,0,.45); padding: 10px; border-radius: 8px; font-size: 14px; line-height: 1.4;
+      max-height: 180px; overflow:auto; z-index: 2;
+    }
+    #log div{ margin:2px 0 }
+    .user{ color:#93c5fd }
+    .bot{ color:#facc15 }
+    .hint { font-size:12px; opacity:.8 }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="log">
+    <div class="hint">Consejos: usa Chrome/Edge, permite micrófono. Rueda para zoom · arrastra para rotar · doble click para reencuadrar.</div>
+  </div>
+
+  <div class="ui">
+    <button id="btnIdle">Idle</button>
+    <button id="btnWave">Saludar</button>
+    <button id="btnPointL">Señalar ←</button>
+    <button id="btnPointR">Señalar →</button>
+    <button id="btnTalk">Hablar</button>
+    <button id="btnListen">Escuchar 🎤</button>
+    <button id="btnTipo" class="secondary">Entrada: Mic</button>
+    <button id="btnStop" class="secondary">Parar</button>
+  </div>
+
+  <script type="module" src="/src/main.js" defer></script>
+</body>
+</html>
